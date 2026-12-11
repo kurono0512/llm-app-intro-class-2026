@@ -80,6 +80,25 @@ class Question(BaseModel):
     """画面から送られてくるデータの形。"""
     question: str = Field(min_length=1, max_length=500)
 
+@app.get('/api/documents')
+def get_documents():
+    """登録されている資料の一覧を返す"""
+    result = []
+
+    for doc in documents:
+        result.append({
+            'source': doc['source'],
+            'slide': doc['slide'],
+            'title': doc['title'],
+            'heading': doc['heading'],
+            'body': doc['body'],
+        })
+
+    return {
+        'count': len(result),
+        'documents': result,
+    }
+
 
 @app.post('/api/ask')
 def ask(request: Question):

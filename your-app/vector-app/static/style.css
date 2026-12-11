@@ -1,20 +1,173 @@
-:root { font-family: system-ui, sans-serif; color: #182a3b; background: #f2f5f7; line-height: 1.7; }
-body { margin: 0; }
-main { max-width: 900px; margin: 0 auto; padding: 36px 16px; }
-header { border-bottom: 3px solid #167568; margin-bottom: 24px; }
-h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0; }
-h2 { font-size: 1.2rem; }
-.eyebrow { color: #167568; letter-spacing: .1em; font-size: .8rem; font-weight: bold; }
-form, section { background: white; padding: 22px; margin: 18px 0; border-radius: 10px; }
-label { display: block; font-weight: bold; }
-textarea, button { box-sizing: border-box; font: inherit; padding: 10px; border: 1px solid #a5b8c3; border-radius: 5px; }
-textarea { width: 100%; resize: vertical; }
-button { display: block; background: #126b60; color: white; margin-top: 16px; cursor: pointer; }
-button:disabled { opacity: .6; cursor: wait; }
-:focus-visible { outline: 3px solid #c17d15; outline-offset: 3px; }
-#answer { white-space: pre-wrap; overflow-wrap: anywhere; }
-#status { min-height: 1.7em; font-weight: bold; }
-ul { padding-left: 24px; }
-li { margin-bottom: 22px; }
-small, footer { color: #526879; }
-footer { margin-top: 32px; font-size: .85rem; }
+:root {
+    font-family: system-ui, sans-serif;
+    color: #182a3b;
+    background: #f2f5f7;
+    line-height: 1.7;
+}
+
+body {
+    margin: 0;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 16px;
+}
+
+header {
+    border-bottom: 3px solid #167568;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    margin: 0;
+}
+
+h2 {
+    font-size: 1.2rem;
+}
+
+.eyebrow {
+    color: #167568;
+    letter-spacing: .1em;
+    font-size: .8rem;
+    font-weight: bold;
+}
+
+form,
+section {
+    background: white;
+    padding: 22px;
+    margin: 18px 0;
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+}
+
+textarea,
+button {
+    box-sizing: border-box;
+    font: inherit;
+    padding: 10px;
+    border: 1px solid #a5b8c3;
+    border-radius: 5px;
+}
+
+textarea {
+    width: 100%;
+    resize: vertical;
+}
+
+button {
+    display: block;
+    background: #126b60;
+    color: white;
+    margin-top: 16px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+:focus-visible {
+    outline: 3px solid #c17d15;
+    outline-offset: 3px;
+}
+
+#answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#status {
+    min-height: 1.7em;
+    font-weight: bold;
+}
+
+ul {
+    padding-left: 24px;
+}
+
+li {
+    margin-bottom: 22px;
+}
+
+small,
+footer {
+    color: #526879;
+}
+
+footer {
+    margin-top: 32px;
+    font-size: .85rem;
+}
+
+.page-navigation {
+    display: flex;
+    justify-content: flex-end;
+    margin: 16px 0;
+}
+
+.page-navigation button {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #126b60;
+    color: white;
+    cursor: pointer;
+}
+
+.page-navigation button:hover {
+    background-color: #11685e;
+}
+
+/* 資料内容の表示ボタン */
+/* 資料情報とボタンを横並びにする */
+.document-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 資料情報 */
+.document-row p {
+    margin: 5px 0;
+}
+
+/* 内容を見るボタン */
+.content-toggle {
+    display: inline-block;
+    flex-shrink: 0;
+    margin-top: 0;
+    padding: 3px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: white;
+    color: #555;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.content-toggle:hover {
+    background: #f0f0f0;
+}
+
+/* 資料の本文 */
+.document-content {
+    margin: 5px 0 15px;
+    padding: 15px;
+    background: #f5f7fa;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}

@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ja">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,34 +8,60 @@
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
+
 <body>
-<main>
-  <header>
-    <p class="eyebrow">LLM APP INTRO / 2026</p>
-    <h1>生活マニュアル 検索アプリ</h1>
-    <p>質問と意味が近い資料をベクトルで探し、その資料をもとにLLMが答えます。</p>
-  </header>
-  <p>質問と見つかった資料を外部APIへ送信します。</p>
+  <main>
+    <header>
+      <p class="eyebrow">LLM APP INTRO / 2026</p>
+      <h1>生活マニュアル 検索アプリ</h1>
+      <p>質問と意味が近い資料をベクトルで探し、その資料をもとにLLMが答えます。</p>
+    </header>
 
-  <form id="question-form">
-    <label for="question">質問</label>
-    <textarea id="question" maxlength="500" required rows="3" placeholder="電子レンジの使い方とは？"></textarea>
-    <button id="send-button" type="submit">質問する</button>
-  </form>
-  <p id="status" role="status" aria-live="polite"></p>
+    <!-- 資料一覧へ移動するボタン -->
+    <div class="page-navigation">
+      <button type="button" id="documents-tab">資料一覧</button>
+    </div>
 
-  <section>
-    <h2>回答</h2>
-    <div id="answer">質問すると、ここに回答が表示されます。</div>
-  </section>
+    <!-- 質問画面 -->
+    <div id="question-view">
+      <p>質問と見つかった資料を外部APIへ送信します。</p>
 
-  <section>
-    <h2>LLMに渡した資料</h2>
-    <p>回答に付いた資料IDと本文を見比べてください。類似度が高くても、回答が正しいとは限りません。</p>
-    <ul id="sources"></ul>
-  </section>
+      <form id="question-form">
+        <label for="question">質問</label>
+        <textarea id="question" maxlength="500" required rows="3" placeholder="電子レンジの使い方とは？"></textarea>
+        <button id="send-button" type="submit">質問する</button>
+      </form>
 
-  <footer>教材用・1問ずつ回答します。個人情報や秘密情報を入力しないでください。</footer>
-</main>
+      <p id="status" role="status" aria-live="polite"></p>
+
+      <section>
+        <h2>回答</h2>
+        <div id="answer">質問すると、ここに回答が表示されます。</div>
+      </section>
+
+      <section>
+        <h2>LLMに渡した資料</h2>
+        <p>回答に付いた資料IDと本文を見比べてください。類似度が高くても、回答が正しいとは限りません。</p>
+        <ul id="sources"></ul>
+      </section>
+    </div>
+
+    <!-- 資料一覧画面 -->
+    <div id="documents-view" hidden>
+      <div class="page-navigation">
+        <button type="button" id="back-button">戻る</button>
+      </div>
+      <section>
+        <h2>登録資料一覧</h2>
+        <p id="document-count">資料を読み込んでいます。</p>
+        <ul id="document-list"></ul>
+      </section>
+    </div>
+
+    <footer>
+      教材用・1問ずつ回答します。個人情報や秘密情報を入力しないでください。
+    </footer>
+  </main>
 </body>
+
 </html>

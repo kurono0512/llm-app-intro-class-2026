@@ -75,3 +75,102 @@ async function askQuestion(event) {
 }
 
 form.addEventListener('submit', askQuestion);
+
+
+// 資料一覧画面の部品を取得
+const documentsTab = document.getElementById('documents-tab');
+const backButton = document.getElementById('back-button');
+const questionView = document.getElementById('question-view');
+const documentsView = document.getElementById('documents-view');
+
+// 資料一覧ボタンを押したとき
+documentsTab.addEventListener('click', async () => {
+  questionView.hidden = true;
+  documentsView.hidden = false;
+  
+  await loadDocuments();
+});
+
+// 戻るボタンを押したとき
+backButton.addEventListener('click', () => {
+  documentsView.hidden = true;
+  questionView.hidden = false;
+});
+
+// 資料一覧を取得する
+async function loadDocuments() {
+  const count = document.getElementById('document-count');
+  const list = document.getElementById('document-list');
+
+  count.textContent = '資料を読み込んでいます。';
+  list.replaceChildren();
+
+  try {
+    const response = await fetch('/api/documents');
+
+    if (!response.ok) {
+      throw new Error('資料の取得に失敗しました。');
+    }
+
+    const data = await response.json();
+
+    count.textContent = `登録されている資料：${data.count}件`;
+
+    data.documents.forEach(doc => {
+      const item = document.createElement('li');
+
+      // 資料情報とボタンを横並びにする
+      const row = document.createElement('div');
+      row.className = 'document-row';
+
+      // 左側の資料情報
+      const info = document.createElement('div');
+
+      const title = document.createElement('strong');
+      title.textContent = doc.heading || doc.title || '無題';
+
+      const detail = document.createElement('p');
+      detail.textContent =
+        `ファイル名：${doc.source} / ページ：${doc.slide}`;
+
+      info.appendChild(title);
+      info.appendChild(detail);
+
+      // 右側のボタン
+      const toggleButton = document.createElement('button');
+      toggleButton.type = 'button';
+      toggleButton.textContent = '内容を見る';
+      toggleButton.className = 'content-toggle';
+
+      // 資料本文
+      const content = document.createElement('div');
+      content.className = 'document-content';
+      content.textContent = doc.body;
+      content.hidden = true;
+
+      // ボタンを押すと本文を開閉
+      toggleButton.addEventListener('click', () => {
+        content.hidden = !content.hidden;
+
+        toggleButton.textContent = content.hidden
+          ? '内容を見る'
+          : '閉じる';
+      });
+
+      row.appendChild(info);
+      row.appendChild(toggleButton);
+
+      item.appendChild(row);
+      item.appendChild(content);
+
+      list.appendChild(item);
+    });
+
+    if (data.documents.length === 0) {
+      count.textContent = '登録されている資料はありません。';
+    }
+
+  } catch (error) {
+    count.textContent = error.message;
+  }
+}
