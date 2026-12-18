@@ -26,6 +26,25 @@
     <div id="question-view">
       <p>質問と見つかった資料を外部APIへ送信します。</p>
 
+
+      <!-- 質問カテゴリ -->
+      <section class="category-section">
+        <h2>質問カテゴリ</h2>
+        <p>調べたい内容のカテゴリを選択してください。</p>
+
+        <select id="category-select">
+          <option value="">カテゴリを選択してください</option>
+          <option value="洗濯">洗濯</option>
+          <option value="掃除">掃除</option>
+          <option value="料理・食品管理">料理・食品管理</option>
+          <option value="家電">家電</option>
+          <option value="日常生活のトラブル">日常生活のトラブル</option>
+        </select>
+
+        <div id="question-examples"></div>
+      </section>
+
+
       <form id="question-form">
         <label for="question">質問</label>
         <textarea id="question" maxlength="500" required rows="3" placeholder="電子レンジの使い方とは？"></textarea>

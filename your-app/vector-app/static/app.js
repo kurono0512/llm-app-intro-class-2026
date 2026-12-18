@@ -49,8 +49,8 @@ async function askQuestion(event) {
     // サーバーに質問を送る。
     const response = await fetch('/api/ask', {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({question: question})
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: question })
     });
     const data = await response.json();
 
@@ -87,7 +87,7 @@ const documentsView = document.getElementById('documents-view');
 documentsTab.addEventListener('click', async () => {
   questionView.hidden = true;
   documentsView.hidden = false;
-  
+
   await loadDocuments();
 });
 
@@ -174,3 +174,65 @@ async function loadDocuments() {
     count.textContent = error.message;
   }
 }
+
+
+// カテゴリごとの質問例
+const categoryQuestions = {
+  '洗濯': [
+    '洗濯機の使い方を教えて',
+    '洗濯物を早く乾かすには？',
+    '洗剤にはどんな種類がある？'
+  ],
+  '掃除': [
+    '部屋や浴室を清潔に保つ方法は？',
+    '洗剤を使うときの注意点は？'
+  ],
+  '料理・食品管理': [
+    '食材の正しい保存方法は？',
+    '消費期限と賞味期限の違いは？',
+    '食中毒を防ぐには？'
+  ],
+  '家電': [
+    '電子レンジで使えない容器は？',
+    '冷蔵庫の使い方を教えて',
+    'エアコンの使い方を教えて'
+  ],
+  '日常生活のトラブル': [
+    'ブレーカーが落ちたときは？',
+    '家電が動かないときは？',
+    '困ったときはどこに相談すればいい？'
+  ]
+};
+
+// カテゴリ選択時の処理
+const categorySelect = document.getElementById('category-select');
+const questionExamples = document.getElementById('question-examples');
+
+categorySelect.addEventListener('change', () => {
+  questionExamples.replaceChildren();
+
+  const category = categorySelect.value;
+
+  if (!category) {
+    return;
+  }
+
+  const heading = document.createElement('p');
+  heading.textContent = '質問例を選んでください。';
+  questionExamples.appendChild(heading);
+
+  categoryQuestions[category].forEach(question => {
+    const exampleButton = document.createElement('button');
+
+    exampleButton.type = 'button';
+    exampleButton.className = 'example-button';
+    exampleButton.textContent = question;
+
+    exampleButton.addEventListener('click', () => {
+      questionInput.value = question;
+      questionInput.focus();
+    });
+
+    questionExamples.appendChild(exampleButton);
+  });
+});
